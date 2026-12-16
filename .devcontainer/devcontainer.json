@@ -1,0 +1,35 @@
+{
+  "name": "Foros MC Hosting PufferPanel",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "enableNonRootDocker": "true"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "redhat.vscode-yaml"
+      ]
+    }
+  },
+  "forwardPorts": [8080, 19132],
+  "portsAttributes": {
+    "8080": {
+      "label": "PufferPanel Web",
+      "onAutoForward": "notify"
+    },
+    "19132": {
+      "label": "Minecraft Bedrock (UDP)",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "bash install.sh"
+}

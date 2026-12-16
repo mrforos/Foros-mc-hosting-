@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.vite/
+
+# Environment & Secrets
+.env
+.env.local
+
+# Minecraft & PufferPanel Large Files & Server Data
+*.jar
+*.zip
+*.tar.gz
+*.rar
+servers/
+server/
+data/
+worlds/
+backups/
+logs/
+
+# IDE & OS
+.DS_Store
+.vscode/
+.idea/

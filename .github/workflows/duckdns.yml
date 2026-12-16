@@ -1,0 +1,22 @@
+name: Update DuckDNS IP
+
+on:
+  schedule:
+    - cron: '*/5 * * * *' # Run every 5 minutes
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  update-duckdns:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update DuckDNS IP
+        run: |
+          RESPONSE=$(curl -s "https://www.duckdns.org/update?domains=mcforos&token=${{ secrets.DUCKDNS_TOKEN }}&ip=")
+          echo "DuckDNS Response: $RESPONSE"
+          if [ "$RESPONSE" = "OK" ]; then
+            echo "Successfully updated DuckDNS IP for mcforos.duckdns.org"
+            exit 0
+          else
+            echo "Failed to update DuckDNS IP"
+            exit 1
+          fi
